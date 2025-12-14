@@ -1,0 +1,581 @@
+/* --- 1. DESIGN SYSTEM (30k Look) --- */
+:root {
+  /* Farben */
+  --gold: #C5A059;
+  --gold-light: #E5D4B3;
+  --sage: #9CA38D;
+  --sage-light: #ACB3A0;
+  --white: #FFFFFF;
+  --text-dark: #2A2A2A;
+  --text-gray: #4A4A4A;
+
+  /* Typografie */
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Montserrat', sans-serif;
+}
+
+/* --- 2. GLOBAL STYLES --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  background-color: var(--sage);
+  line-height: 1.8;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-padding {
+  padding: 100px 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Button Style */
+.btn {
+  display: inline-block;
+  background-color: var(--gold);
+  color: var(--white);
+  padding: 16px 40px;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  transition: all 0.4s ease;
+  border: 1px solid var(--gold);
+}
+
+.btn:hover {
+  background-color: transparent;
+  color: var(--gold);
+}
+
+/* --- 3. HEADER --- */
+header {
+  padding: 20px 0;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-text {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--text-dark);
+  letter-spacing: 1px;
+  transition: opacity 0.3s ease;
+}
+
+.logo-text:hover {
+  opacity: 0.7;
+}
+
+/* --- 4. HERO SECTION --- */
+.hero {
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 100px;
+}
+
+.hero-background {
+  width: 100%;
+}
+
+.hero-bg-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- CTA SECTION --- */
+.cta-section {
+  text-align: center;
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--gold);
+}
+
+.btn-secondary:hover {
+  background-color: var(--gold);
+  color: var(--white);
+}
+
+/* --- 5. ABOUT SECTION --- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-img-wrapper {
+  position: relative;
+}
+
+.about-img-wrapper img {
+  width: 100%;
+  border-radius: 2px;
+  box-shadow: 20px 20px 0px var(--sage-light);
+  transition: transform 0.5s ease;
+}
+
+.about-img-wrapper:hover img {
+  transform: translate(-5px, -5px);
+}
+
+.about-text h2 {
+  font-size: 3rem;
+  margin-bottom: 30px;
+}
+
+.about-text p {
+  margin-bottom: 20px;
+  color: var(--text-gray);
+}
+
+.icon-separator {
+  width: 50px;
+  opacity: 0.8;
+  margin-top: 20px;
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 0.8;
+    transform: translateY(0);
+  }
+}
+
+/* --- 6. SERVICES SECTION --- */
+.services {
+  background-color: var(--sage-light);
+}
+
+.services h2 {
+  font-size: 3rem;
+  margin-bottom: 60px;
+}
+
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+.service-item {
+  padding: 40px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--sage);
+  transition: all 0.4s ease;
+}
+
+.service-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.service-item.active {
+  border: 1px solid var(--gold);
+  background: var(--white);
+}
+
+.service-item.inactive {
+  opacity: 0.6;
+}
+
+.service-item h3 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.price {
+  display: block;
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.status-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 4px 8px;
+  background: #e0e0e0;
+  color: #666;
+  border-radius: 4px;
+  margin-left: 10px;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+
+.notice-banner {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: var(--text-dark);
+  padding: 15px;
+  margin-bottom: 50px;
+  border-left: 3px solid var(--gold);
+  display: inline-block;
+}
+
+/* --- 7. EXPRESSFRAGE SECTION --- */
+.expressfrage-section {
+  background-color: var(--white);
+}
+
+.expressfrage-section h2 {
+  font-size: 3rem;
+  margin-bottom: 40px;
+}
+
+.expressfrage-notice {
+  background-color: var(--gold);
+  color: var(--white);
+  padding: 15px 25px;
+  text-align: center;
+  font-weight: 500;
+  margin-bottom: 30px;
+  border-radius: 4px;
+}
+
+.expressfrage-info {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.expressfrage-info p {
+  color: var(--text-gray);
+  margin-bottom: 15px;
+}
+
+.expressfrage-info .price-info {
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.expressfrage-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 400;
+  color: var(--text-dark);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-disclaimer {
+  font-size: 0.85rem;
+  color: var(--text-gray);
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.form-required {
+  font-size: 0.8rem;
+  color: var(--text-gray);
+  margin-bottom: 25px;
+}
+
+.expressfrage-form .btn {
+  width: 100%;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-sans);
+}
+
+/* --- 8. CALENDLY EMBED SECTION --- */
+.calendly-section {
+  background-color: var(--sage);
+  min-height: 800px;
+}
+
+/* --- FOOTER --- */
+footer {
+  background-color: #1a1a1a;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 60px 0;
+  font-size: 0.9rem;
+}
+
+.logo-footer-text {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.footer-links {
+  margin: 20px 0;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* --- LEGAL PAGES --- */
+.legal-page {
+  padding: 120px 0 80px;
+  min-height: 100vh;
+}
+
+.legal-page h1 {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: var(--text-dark);
+}
+
+.legal-page h2 {
+  font-size: 1.5rem;
+  margin-top: 40px;
+  margin-bottom: 15px;
+}
+
+.legal-page h3 {
+  font-size: 1.2rem;
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+
+.legal-page p {
+  color: var(--text-dark);
+  margin-bottom: 15px;
+  line-height: 1.8;
+}
+
+.back-btn {
+  margin-top: 40px;
+}
+
+.logo {
+  text-decoration: none;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .section-padding {
+    padding: 70px 0;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  .about-text h2,
+  .services h2 {
+    font-size: 2.5rem;
+  }
+
+  .about-grid {
+    gap: 50px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 50px 0;
+  }
+
+  .hero {
+    padding-top: 80px;
+  }
+
+  .hero-background {
+    max-width: 100%;
+  }
+
+  .cta-section {
+    padding: 30px 20px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-section .btn {
+    width: 80%;
+    max-width: 280px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .expressfrage-section h2 {
+    font-size: 2rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-img-wrapper img {
+    box-shadow: 10px 10px 0px var(--sage-light);
+  }
+
+  .about-text h2 {
+    font-size: 2rem;
+  }
+
+  .services h2 {
+    font-size: 2rem;
+  }
+
+  .services-list {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .service-item {
+    padding: 30px 25px;
+  }
+
+  .btn {
+    padding: 14px 35px;
+    font-size: 0.8rem;
+  }
+
+  .logo-text {
+    font-size: 1.3rem;
+  }
+
+  .calendly-section {
+    min-height: 700px;
+    padding: 40px 0;
+  }
+
+  .calendly-inline-widget {
+    height: 650px !important;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 15px;
+  }
+
+  .hero {
+    padding-top: 70px;
+  }
+
+  .cta-section {
+    padding: 25px 15px;
+  }
+
+  .about-text h2,
+  .services h2 {
+    font-size: 1.8rem;
+  }
+
+  .service-item h3 {
+    font-size: 1.4rem;
+  }
+
+  .about-img-wrapper img {
+    box-shadow: 8px 8px 0px var(--sage-light);
+  }
+
+  .notice-banner {
+    font-size: 0.9rem;
+    padding: 12px;
+  }
+}
